@@ -136,10 +136,6 @@ main { position: relative; z-index: 3; }
   font-family: var(--marker); font-size: 1.05rem; border: 3px solid #000; border-radius: 22px; transform: rotate(5deg); box-shadow: 4px 4px 0 var(--pink);
 }
 .bubble::after { content: ""; position: absolute; left: 18px; bottom: -18px; border: 9px solid transparent; border-top: 12px solid #000; }
-.me-badge { position: absolute; left: 6%; bottom: 10px; z-index: 6; width: 112px; height: 112px; border-radius: 50%; background: var(--yellow); border: 4px solid #000; box-shadow: 4px 4px 0 var(--pink); transform: rotate(-8deg); overflow: hidden; }
-.me-badge img { width: 100%; height: 100%; object-fit: cover; }
-.me-badge span { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); background: #000; color: var(--yellow); font-family: var(--display); font-size: .8rem; padding: 0 .5rem; }
-.me-badge[hidden] { display: none; }
 
 /* fire strip + ticker */
 .fire-strip { position: relative; height: 190px; margin-top: -90px; pointer-events: none; }
@@ -240,8 +236,7 @@ footer p { margin: -1.5rem 0 0; position: relative; }
   .hero-art .stack-0 { width: 210px; margin-left: -105px; }
   .hero-art .polaroid:not(.stack-0) { width: 150px; }
   .bubble { font-size: .9rem; max-width: 150px; right: 0; }
-  .me-badge { width: 86px; height: 86px; left: 0; }
-  .game { flex-direction: column; }
+    .game { flex-direction: column; }
   .game-icon, .game.featured .game-icon { flex-basis: auto; width: 100%; height: auto; aspect-ratio: 1; max-height: 220px; }
   .kanji-bg { font-size: 4rem; }
 }

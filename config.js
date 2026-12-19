@@ -14,7 +14,6 @@ window.SITE = {
   tagline: "Luau scripter ✦ systems ✦ gameplay",
   intro:
     "Algerian Roblox dev, 6+ years deep. I write clean, modular, scalable Luau and build the systems that keep players coming back.",
-  robloxUserId: 1795023834,               // used for your live avatar
 
   // The anime girl on the polaroid next to your name. Swap src for any image in assets/images/waifus/.
   // Add more entries to get a small stack of polaroids (max 3).

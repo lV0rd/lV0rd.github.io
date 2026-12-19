@@ -101,7 +101,6 @@
     const girls = (site.waifus || []).slice(0, 3);
     girls.forEach((w, i) => art.append(polaroid(w, i, `stack-${i}`)));
     if (site.bubble && girls.length) art.append(el("p", { class: "bubble", text: site.bubble }));
-    art.append(el("div", { class: "me-badge", id: "me-badge", hidden: true }, [el("img", { alt: "My Roblox avatar", id: "me-avatar" }), el("span", { text: "ME" })]));
 
     const words = site.ticker || [];
     if (words.length) {
@@ -271,7 +270,6 @@
     const pill = $("#live-pill");
     pill.hidden = false;
     animateNumber($("#live-pill-count"), playing);
-    if (data.avatar) { $("#me-avatar").src = data.avatar; $("#me-badge").hidden = false; }
     const up = $("#live-updated");
     if (up) {
       const t = new Date(data.time || Date.now());
@@ -282,10 +280,9 @@
   async function refreshLive(cache) {
     const ids = [...new Set(gameCards.map((g) => g.universeId).filter(Boolean))];
     if (!ids.length) throw new Error("no games resolved");
-    const [games, icons, avatar] = await Promise.allSettled([
+    const [games, icons] = await Promise.allSettled([
       getJSON(`https://games.${proxy}/v1/games?universeIds=${ids.join(",")}`),
       cache.icons ? Promise.resolve(null) : getJSON(`https://thumbnails.${proxy}/v1/games/icons?universeIds=${ids.join(",")}&size=512x512&format=Png&isCircular=false`),
-      cache.avatar || !site.robloxUserId ? Promise.resolve(null) : getJSON(`https://thumbnails.${proxy}/v1/users/avatar-headshot?userIds=${site.robloxUserId}&size=420x420&format=Png&isCircular=false`),
     ]);
     if (games.status !== "fulfilled") throw games.reason;
     cache.games = {};
@@ -293,10 +290,6 @@
     if (icons.status === "fulfilled" && icons.value) {
       cache.icons = {};
       for (const i of icons.value.data || []) if (i.imageUrl) cache.icons[i.targetId] = i.imageUrl;
-    }
-    if (avatar.status === "fulfilled" && avatar.value) {
-      const a = (avatar.value.data || [])[0];
-      if (a && a.imageUrl) cache.avatar = a.imageUrl;
     }
     cache.time = Date.now();
     saveCache(cache);
@@ -306,8 +299,8 @@
   async function initLive() {
     if (!gameCards.length) return;
     const cache = loadCache();
-    // icon/avatar links expire, so refetch them once a day
-    if (!cache.time || Date.now() - cache.time > 864e5) { delete cache.icons; delete cache.avatar; }
+    // icon links expire, so refetch them once a day
+    if (!cache.time || Date.now() - cache.time > 864e5) delete cache.icons;
     await resolveUniverses(cache);
     if (cache.games) paint(cache); // show last known numbers instantly
     const tick = async () => {
