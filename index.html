@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio</title>
+  <meta name="description" content="" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="" />
+  <meta property="og:description" content="" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Edit config.js to change everything on this page. -->
+  <script src="config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="#home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brand-name"></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links"></div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header id="home" class="hero">
+      <p class="eyebrow" id="hero-tagline"></p>
+      <h1 id="hero-name"></h1>
+      <p class="lead" id="hero-intro"></p>
+      <div class="cta-row" id="hero-buttons"></div>
+    </header>
+
+    <div id="sections"></div>
+
+    <footer>
+      &copy; <span id="year"></span> <span id="footer-text"></span>
+    </footer>
+  </main>
+
+  <noscript><p class="error-box">This page needs JavaScript turned on.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
