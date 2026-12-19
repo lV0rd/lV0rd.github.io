@@ -172,7 +172,7 @@ main { position: relative; z-index: 3; }
 .updated { margin: .9rem 0 0; color: var(--muted); font-size: .8rem; }
 
 /* games */
-.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.6rem; }
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); grid-auto-rows: 1fr; gap: 1.6rem; }
 .game { position: relative; display: flex; gap: 1rem; padding: 1rem; background: var(--panel); border: 3px solid var(--ink); box-shadow: var(--hard); transform: rotate(var(--tilt)); transition: transform .2s, box-shadow .2s; }
 .game:hover { transform: translate(-3px, -3px) rotate(0deg); box-shadow: 10px 10px 0 var(--pink); }
 .game.on-fire { box-shadow: 6px 6px 0 var(--orange); }
@@ -191,9 +191,10 @@ main { position: relative; z-index: 3; }
 .game-stats .is-live dd b { color: var(--yellow); }
 .game-stats .is-live dt::before { content: "● "; color: #ff2b2b; }
 .game .btn.small { align-self: flex-start; }
-.game.featured { grid-column: 1 / -1; }
-.game.featured .game-icon { flex-basis: 200px; height: 200px; }
-.game.featured h3 { font-size: 1.8rem; }
+.game.featured::after {
+  content: "★ BIGGEST"; position: absolute; top: -14px; right: 12px; background: var(--pink); color: #000;
+  font-family: var(--display); font-size: .75rem; padding: .15rem .55rem; border: 2px solid #000; transform: rotate(4deg);
+}
 
 /* about */
 .prose { max-width: 720px; background: var(--paper); color: #111; padding: 1.6rem 1.6rem .6rem; border: 3px solid #000; box-shadow: var(--hard); transform: rotate(-1deg); font-size: .98rem; }
@@ -237,7 +238,7 @@ footer p { margin: -1.5rem 0 0; position: relative; }
   .hero-art .polaroid:not(.stack-0) { width: 150px; }
   .bubble { font-size: .9rem; max-width: 150px; right: 0; }
     .game { flex-direction: column; }
-  .game-icon, .game.featured .game-icon { flex-basis: auto; width: 100%; height: auto; aspect-ratio: 1; max-height: 220px; }
+  .game-icon { flex-basis: auto; width: 100%; height: auto; aspect-ratio: 1; max-height: 220px; }
   .kanji-bg { font-size: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -245,3 +246,6 @@ footer p { margin: -1.5rem 0 0; position: relative; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .block { opacity: 1; transform: none; }
 }
+
+/* smaller fire under the hero */
+main > .fire-strip { height: 105px; margin-top: -55px; }
