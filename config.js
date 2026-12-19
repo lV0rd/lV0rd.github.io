@@ -16,15 +16,10 @@ window.SITE = {
     "Algerian Roblox dev, 6+ years deep. I write clean, modular, scalable Luau and build the systems that keep players coming back.",
   robloxUserId: 1795023834,               // used for your live avatar
 
-  // Anime girls on the polaroid wall. The first one is the big one next to your name.
-  // Swap any of them: drop an image in assets/images/waifus/ and change src.
+  // The anime girl on the polaroid next to your name. Swap src for any image in assets/images/waifus/.
+  // Add more entries to get a small stack of polaroids (max 3).
   waifus: [
     { name: "Haruhi", src: "assets/images/waifus/haruhi.jpg" },
-    { name: "Rikka",  src: "assets/images/waifus/rikka.jpg" },
-    { name: "Elaina", src: "assets/images/waifus/elaina.jpg" },
-    { name: "Kanade", src: "assets/images/waifus/kanade.jpg" },
-    { name: "C.C.",   src: "assets/images/waifus/cc.jpg" },
-    { name: "Emilia", src: "assets/images/waifus/emilia.jpg" },
   ],
   bubble: "200M+ visits?! sugoi~!",       // speech bubble on the big polaroid
 
@@ -79,6 +74,7 @@ window.SITE = {
       kanji: "ゲーム",
       // Just a link + your role. Optional: title, image, note, featured: true
       items: [
+        { link: "https://www.roblox.com/games/118827270815584/1-Leap-Frog-Escape", role: "Creator", note: "My biggest personal game.", featured: true },
         { link: "https://www.roblox.com/games/133346834577460/CRAZY-Slap-Tower", role: "Creator", note: "Made in a day with a friend." },
       ],
     },
@@ -92,7 +88,6 @@ window.SITE = {
       items: [
         { link: "https://www.roblox.com/games/78088720958750/1-Ninja-Obby-Escape", role: "Scripter", note: "Fully scripted for @vr1de." },
         { link: "https://www.roblox.com/games/127043931326847/1-Strength-Troll-Run", role: "Scripter", note: "Fully scripted for @vr1de." },
-        { link: "https://www.roblox.com/games/17558591568/Escape-The-Lava-Tsunami", role: "Co-Creator", note: "With @fontwho. Later sold." },
       ],
     },
 

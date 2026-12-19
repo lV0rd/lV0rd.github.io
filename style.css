@@ -117,7 +117,7 @@ main { position: relative; z-index: 3; }
 .btn.small { font-size: .85rem; padding: .5rem 1rem; box-shadow: 4px 4px 0 var(--yellow); }
 
 /* polaroids */
-.hero-art { position: relative; height: 520px; }
+.hero-art { position: relative; height: 500px; }
 .polaroid {
   margin: 0; background: var(--paper); padding: 10px 10px 0; width: 210px; box-shadow: 8px 10px 0 rgba(0,0,0,.6);
   transform: rotate(var(--tilt, -2deg)); transition: transform .25s, z-index 0s; position: relative;
@@ -199,13 +199,9 @@ main { position: relative; z-index: 3; }
 .game.featured .game-icon { flex-basis: 200px; height: 200px; }
 .game.featured h3 { font-size: 1.8rem; }
 
-/* about + waifu wall */
-.about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: start; }
-.prose { background: var(--paper); color: #111; padding: 1.6rem 1.6rem .6rem; border: 3px solid #000; box-shadow: var(--hard); transform: rotate(-1deg); font-size: .98rem; }
+/* about */
+.prose { max-width: 720px; background: var(--paper); color: #111; padding: 1.6rem 1.6rem .6rem; border: 3px solid #000; box-shadow: var(--hard); transform: rotate(-1deg); font-size: .98rem; }
 .prose p { margin: 0 0 1rem; }
-.waifu-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem 1rem; }
-.waifu-wall .polaroid { width: auto; }
-.waifu-wall .polaroid figcaption { font-size: .95rem; }
 
 /* terms */
 .terms { list-style: none; counter-reset: t; padding: 0; margin: 0; display: grid; gap: .8rem; max-width: 820px; }
@@ -237,7 +233,6 @@ footer p { margin: -1.5rem 0 0; position: relative; }
   .menu-toggle { margin-left: .5rem; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 2.5rem; }
   .hero-art { height: 460px; max-width: 520px; width: 100%; margin: 0 auto; }
-  .about-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .brand small { display: none; }
@@ -248,7 +243,6 @@ footer p { margin: -1.5rem 0 0; position: relative; }
   .me-badge { width: 86px; height: 86px; left: 0; }
   .game { flex-direction: column; }
   .game-icon, .game.featured .game-icon { flex-basis: auto; width: 100%; height: auto; aspect-ratio: 1; max-height: 220px; }
-  .waifu-wall { grid-template-columns: repeat(2, 1fr); }
   .kanji-bg { font-size: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) {

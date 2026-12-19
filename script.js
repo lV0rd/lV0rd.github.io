@@ -165,9 +165,7 @@
     },
 
     text(section) {
-      const prose = el("div", { class: "prose" }, (section.paragraphs || []).map((p) => el("p", { text: p })));
-      const wall = el("div", { class: "waifu-wall" }, (site.waifus || []).map((w, i) => polaroid(w, i + 1)));
-      return el("div", { class: "about-grid" }, [prose, (site.waifus || []).length ? wall : null]);
+      return el("div", { class: "prose" }, (section.paragraphs || []).map((p) => el("p", { text: p })));
     },
 
     list(section) {
